@@ -15,9 +15,9 @@ export class LoginPage
 
     async verifyLogin(user,pass)
     {
-        this.username.fill(user);
-        this.password.fill(pass);
-        this.loginButton.click();
+        await this.username.fill(user);
+        await this.password.fill(pass);
+        await this.loginButton.click();
     }
 
 }
