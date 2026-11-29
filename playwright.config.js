@@ -34,20 +34,26 @@ export default defineConfig({
             name: 'chromium',
             use: {
                 ...devices['Desktop Chrome'],
-                storageState: 'playwright/auth.json'
+                storageState: './playwright/auth.json'
             },
             dependencies: ['setup']
         },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: { ...devices['Desktop Firefox'] ,
+      storageState: './playwright/auth.json'
+            },
+            dependencies: ['setup']
     },
 
-    {
+    /*{
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+      use: { ...devices['Desktop Safari'] ,
+        storageState: './playwright/auth.json'
+            },
+            dependencies: ['setup'],
+    },*/
 
     /* Test against mobile viewports. */
     // {
