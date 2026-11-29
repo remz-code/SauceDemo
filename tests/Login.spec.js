@@ -1,12 +1,15 @@
 import{test,expect} from '@playwright/test'
-
 import { LoginPage } from '../pages/LoginPage'
-
-test('Sauecs Demo webSite',async({page})=>
+import {data}  from '../test-data/user.js'
+for (const logindata of data)
+{
+test(`Sauecs Demo webSite- ${logindata.username}`,async({page})=>
 {
     const loginPage=new LoginPage(page);
     await loginPage.navigate();
-    await loginPage.verifyLogin('standard_user','secret_sauce');
+    await loginPage.verifyLogin(logindata.username,logindata.password);
     await expect(page.getByText('Products')).toBeVisible();
 
 })
+
+}
