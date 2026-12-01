@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test'
 test('Add to cart', async({page})=>
 {
     await page.goto('https://www.saucedemo.com/inventory.html');
-   await page.getByText('Sauce Labs Backpack').click();
+    await page.locator('.inventory_item_name ').filter({hasText:'Sauce Labs Backpack'}).click();
      //  await page.locator('#add-to-cart-sauce-labs-backpack').click();
 
     await expect(page).toHaveURL(/inventory-item.html/);
